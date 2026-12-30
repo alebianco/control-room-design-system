@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Control Room design system — the neon-noir, neobrutalist instrument style for dense operational dashboards. Bundles the skill (the nine laws, tokens, component library, styling contract, accessibility contract) and the @alebianco/cr-mcp server (component/token/reference lookup tools).",
   "author": {
-    "name": "Doxee",
+    "name": "Alessandro Bianco",
     "url": "https://github.com/alebianco"
   },
   "homepage": "https://github.com/alebianco/control-room-design-system",

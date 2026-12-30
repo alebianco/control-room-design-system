@@ -1,7 +1,7 @@
 {
   "name": "@alebianco/cr-mcp",
   "version": "0.0.0",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "description": "Model Context Protocol server for the Control Room design system — exposes the component catalog, the token/theme contract, and the reference docs (the nine design laws, styling contract, forms, theming…) as tools and resources a coding agent can query while building UI. Run: npx @alebianco/cr-mcp.",
   "keywords": [
