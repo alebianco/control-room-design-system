@@ -47,7 +47,7 @@ Progress:
 
 ## Status: complete
 
-All six workspaces are extracted and independently publishable under `@alebianco/cr-*`
+All six workspaces are extracted and independently publishable in form under `@alebianco/cr-*`
 (`utils`, `tokens`, `styles`, `icons`, `components`) plus the private `docs` site. The root
 `@alebianco/cr-design-system` remains a convenience umbrella re-exporting every subpath into
 the packages, so existing `@alebianco/cr-design-system/*` consumers are unchanged. Cross-
@@ -55,58 +55,20 @@ package references use `@alebianco/cr-<pkg>` specifiers throughout.
 
 ## Publishing
 
-The publish model is **GitHub Packages** (`npm.pkg.github.com`), wired end-to-end:
+**Nothing is published.** The packages are used from a local clone, with `file:`
+dependencies ([getting started](getting-started.md)). No workflow releases them.
 
 - **Package manager: pnpm** (`pnpm-workspace.yaml`, `packageManager: pnpm@…`). This is
   what makes the `workspace:*` cross-package specifiers resolve — npm rejects that
   protocol. `.npmrc` sets `node-linker=hoisted` (so the build's `require.resolve` /
   bare-import assumptions keep working over a flat layout), `enable-pre-post-scripts`,
   and `link-workspace-packages`.
-- **Registry.** `.npmrc` maps `@alebianco:registry=https://npm.pkg.github.com`, and
-  each publishable package carries `publishConfig.registry` plus
-  `publishConfig.access: "restricted"` (private). Because internal deps are `workspace:*`,
-  install always links locally and never fetches the scope from the registry — the mapping
-  only takes effect at publish time.
-- **Changesets.** `changeset version` bumps versions + writes each package's CHANGELOG;
-  `changeset publish` (root `release` script) publishes the bumped, non-private packages.
-  `.github/workflows/release.yml` runs both through `changesets/action`: a push to `main`
-  with pending changesets opens/updates the **Version Packages** PR; merging it publishes.
-  CI injects the token via `setup-node` (`registry-url` + `NODE_AUTH_TOKEN`), and the job
-  holds `packages: write`. The job is **dormant** (gated on the `RELEASE_ENABLED` repo
-  variable) so CI stays green until the repo is deliberately configured for releasing.
-
-**Scope ownership — resolved.** GitHub Packages ties an npm scope to a GitHub org/user of
-the same name. The original `@control-room` scope could never publish from this repo, whose
-owner is the user `alebianco`. The scope is now `@alebianco` (packages
-`@alebianco/cr-*`), which matches the owner, so no org move is required. Packages
-publish with `access: "restricted"` — private by default, visible only to accounts granted
-access. The **product name is still Control Room**; only the npm scope and package names
-changed, and the `Cr` / `cr-` / `--cr-` code prefixes are untouched.
-
-**Turning releasing on — two one-time repo toggles (no code change):**
-
-1. **Allow Actions to open PRs.** Settings → Actions → General → Workflow permissions →
-   enable "Allow GitHub Actions to create and approve pull requests". The default
-   `GITHUB_TOKEN` cannot open the Version Packages PR without it (this is the documented
-   changesets prerequisite, not a defect).
-2. **Flip the gate.** Set the `RELEASE_ENABLED=true` repo variable (Settings → Secrets and
-   variables → Actions → Variables).
-
-Until then, everything is wired and verified locally (`changeset status` is green and
-`changeset version` produces correct per-package bumps + changelogs); only these external
-toggles gate the live release.
-- **Pre-split changeset queue — resolved.** The ~85 changesets predating the split named
-  `@alebianco/cr-design-system` (the private workspace root, which is not a workspace
-  member, so Changesets errored on it). Their content is preserved in this CHANGELOG's
-  `[Unreleased]` section and in git history; the vestigial queue has been removed. The
-  three post-split changesets that target real packages remain, so `changeset status` is
-  green and the first Version Packages PR bumps the seven publishable packages.
-
-**The scope prerequisite is now satisfied.** GitHub Packages ties an npm scope to a GitHub
-org/user of the *same name*. The former `@control-room` scope had no matching org, so it
-could never publish from a repo owned by the user `alebianco`. Renaming the scope to
-`@alebianco` — rather than creating a `control-room` org — resolves this with no infra
-work, and keeps the Control Room product name and code prefixes exactly as they were.
+- **What is kept for later.** Each publishable package still carries `publishConfig` for
+  GitHub Packages, and the changesets stay in `.changeset/`. `changeset version` and
+  `changeset publish` would do a release by hand, once somebody decides to.
+- **Scope.** GitHub Packages ties an npm scope to a GitHub org/user of the same name, so
+  the scope is `@alebianco`. The **product name is still Control Room**, and the `Cr` /
+  `cr-` / `--cr-` code prefixes are untouched.
 
 Deliberate scope (not defects):
 

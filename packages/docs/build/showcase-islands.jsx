@@ -4,7 +4,7 @@
  * Every entry mounts the ACTUAL compiled React component from
  * @alebianco/cr-components (the shipped output) inside a Playground harness: a
  * typed controls panel edits the component's props and re-renders it live, and a
- * code snippet reflects the current props — the Doxee-hub playground model.
+ * code snippet reflects the current props.
  *
  * Bundled by build/build-showcase.mjs (esbuild → inlined IIFE) and mounted into
  * each <div data-island="<catalog-id>"> the browser emits. A component with no

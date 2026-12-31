@@ -18,11 +18,10 @@ them drift from `tokens.json`.
 ## DTCG interop
 
 `design-tokens/control-room.tokens.json` is emitted in the [Design Tokens
-Community Group](https://www.designtokens.org/) format, matching the Doxee
-`Design-System-Hub` convention: each token carries `$type` / `$value` /
+Community Group](https://www.designtokens.org/) format: each token carries `$type` / `$value` /
 `$description` and a `com.doxee.cssVar` extension naming its CSS variable. This
 makes Control Room tokens consumable by Style Dictionary, Figma token plugins,
-and the Doxee tooling without a bespoke parser. Structure: `chassis`,
+and similar tooling without a bespoke parser. Structure: `chassis`,
 `typography`, `motion`, and a `theme` group (`dark` / `light` / `extreme` /
 `phosphor`) whose colors are grouped by semantic role.
 

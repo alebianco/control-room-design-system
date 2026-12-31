@@ -45,7 +45,6 @@ blob-report/
 # NOTE: kept specific so it never matches the design-token JSON (*.tokens.json).
 .env
 .env.*
-!.env.example
 *.pat
 *.secret
 figma-token*

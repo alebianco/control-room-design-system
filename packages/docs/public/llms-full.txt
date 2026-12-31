@@ -148,7 +148,7 @@ live in the [Component Browser](https://alebianco.github.io/control-room-design-
 - [theme-contract.json](https://alebianco.github.io/control-room-design-system/theme-contract.json): the required theme roles a valid theme/brand must define
 - [tokens.json](https://github.com/alebianco/control-room-design-system/blob/main/packages/tokens/tokens/tokens.json): the token source of truth (all themes)
 - [llms-full.txt](https://alebianco.github.io/control-room-design-system/llms-full.txt): this index followed by the full text of every reference doc
-- MCP server: `npx @alebianco/cr-mcp` — exposes the catalog, tokens, theme contract and design laws as tools an agent can query ([docs](https://github.com/alebianco/control-room-design-system/blob/main/packages/mcp/README.md))
+- MCP server: `node packages/mcp/server.mjs`, from a clone — exposes the catalog, tokens, theme contract and design laws as tools an agent can query ([docs](https://github.com/alebianco/control-room-design-system/blob/main/packages/mcp/README.md))
 
 ## Optional
 - [Seeded Pixel-Cat](https://alebianco.github.io/control-room-design-system/reference/seeded-cat/): the identity+state pixel-cat generator
@@ -753,11 +753,10 @@ them drift from `tokens.json`.
 ## DTCG interop
 
 `design-tokens/control-room.tokens.json` is emitted in the [Design Tokens
-Community Group](https://www.designtokens.org/) format, matching the Doxee
-`Design-System-Hub` convention: each token carries `$type` / `$value` /
+Community Group](https://www.designtokens.org/) format: each token carries `$type` / `$value` /
 `$description` and a `com.doxee.cssVar` extension naming its CSS variable. This
 makes Control Room tokens consumable by Style Dictionary, Figma token plugins,
-and the Doxee tooling without a bespoke parser. Structure: `chassis`,
+and similar tooling without a bespoke parser. Structure: `chassis`,
 `typography`, `motion`, and a `theme` group (`dark` / `light` / `extreme` /
 `phosphor`) whose colors are grouped by semantic role.
 
@@ -1467,8 +1466,7 @@ theme before these mount. Every other component is pure role references.
 
 > Status: **shipped** (phases 1–5). A container-query-first responsive system —
 > fluid type, per-container density, control sizing + touch floor, and
-> `@container` layout — generalised from the dp-tooling `feature/DOXP-11`
-> container-relative type-scale idea. This page is the reference; the
+> `@container` layout — built on a container-relative type-scale idea. This page is the reference; the
 > `tests/responsive.test.mjs` guard keeps it honest.
 
 ## Why
@@ -1519,7 +1517,7 @@ Eight roles, each carrying size + weight + leading + tracking:
 
 - The `.cr-panel` surface is the query container: it sets `container-type:
   inline-size` — **never `size`** (that also containers the block axis and
-  collapsed intrinsic heights in dp-tooling; heed up front).
+  collapses intrinsic heights; heed up front).
 - Folds the existing `--text-*` px scale in as the fallback rung.
 
 ### 2. Spacing — dual-axis
@@ -1535,8 +1533,7 @@ Eight roles, each carrying size + weight + leading + tracking:
 
 - A `--control-h` scale (sm/md/lg) so inputs/buttons/selects share heights.
 - **`.cr-tap` pointer-aware floor**: `@media (pointer: coarse) { min 44px }` —
-  keyed to pointer type, not width (ported from dp-tooling; today control-room has
-  no such floor).
+  keyed to pointer type, not width (today control-room has no such floor).
 - Fluid component max-widths (`min(100%, …)`) instead of fixed rems where sensible.
 
 ### 4. Grid / density model

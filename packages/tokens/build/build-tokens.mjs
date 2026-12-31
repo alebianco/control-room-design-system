@@ -249,7 +249,7 @@ function flatJson() {
 }
 
 /* ── 5. DTCG export (Design Tokens Community Group format) ────────────────
- * Mirrors the Doxee Design-System-Hub convention: framework-agnostic tokens
+ * Framework-agnostic tokens
  * with $type/$value/$description and a com.doxee.cssVar extension, so Control
  * Room tokens are consumable by the same tooling and the DTCG standard. */
 

@@ -8,5 +8,5 @@
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
   "ignore": [],
-  "___comment": "Multi-package publish to GitHub Packages. `changeset version` bumps each package + writes its CHANGELOG; `changeset publish` (root `release` script) ships the non-private packages. release.yml runs both via changesets/action: pending changesets open a Version Packages PR, merging it publishes. The private root (@alebianco/cr-design-system) and docs are never published."
+  "___comment": "Nothing is published for now, and no workflow runs changesets. `changeset version` bumps each package and writes its CHANGELOG; `changeset publish` (root `release` script) would ship the non-private packages. The private root (@alebianco/cr-design-system) and docs are never published."
 }

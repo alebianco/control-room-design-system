@@ -5,8 +5,8 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that exposes 
 tokens, the theme contract, and the design rules while building UI, instead of
 guessing.
 
-It's self-contained: the catalog, theme contract, and reference docs are bundled
-under `data/`, so `npx @alebianco/cr-mcp` runs with no repo checkout.
+The catalog, theme contract, and reference docs are bundled under `data/`. The
+package is not on a registry, so run it from a clone after `pnpm install`.
 
 ## Run it
 
@@ -14,12 +14,12 @@ under `data/`, so `npx @alebianco/cr-mcp` runs with no repo checkout.
 // Claude Code / any MCP client — mcp config
 {
   "mcpServers": {
-    "control-room": { "command": "npx", "args": ["-y", "@alebianco/cr-mcp"] }
+    "control-room": { "command": "node", "args": ["/path/to/control-room-design-system/packages/mcp/server.mjs"] }
   }
 }
 ```
 
-Or directly: `npx @alebianco/cr-mcp` (stdio).
+Or directly: `node packages/mcp/server.mjs` (stdio).
 
 ## Tools
 

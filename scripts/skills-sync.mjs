@@ -2,7 +2,7 @@
 /**
  * Skill sync — single source of truth → every agent provider.
  *
- * Adopts the Doxee Design-System-Hub convention: the skill is authored once (at
+ * The skill is authored once (at
  * the repo root: SKILL.md + references/ + templates/ + checklists/ + generated
  * token artifacts) and installed into each provider's skills directory. A
  * validity gate keeps the source well-formed and installs in sync.

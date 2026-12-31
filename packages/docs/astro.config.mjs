@@ -27,8 +27,7 @@ function remarkHeadingIds() {
   };
 }
 
-// CI injects SITE_URL + BASE_PATH for the GitHub Pages subpath (base-path aware,
-// matching the Doxee Design-System-Hub convention).
+// CI injects SITE_URL + BASE_PATH for the GitHub Pages subpath (base-path aware).
 const site = process.env.SITE_URL || "https://alebianco.github.io";
 const base = process.env.BASE_PATH || "/control-room-design-system/";
 

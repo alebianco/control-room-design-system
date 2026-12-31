@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build the component catalog — mirrors the Doxee Design-System-Hub model
+ * Build the component catalog
  * (a hand-authored registry → a generated, queryable catalog.json).
  *
  * Source of truth: catalog/registry.json   (prose specs: references/components.md)

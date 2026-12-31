@@ -116,7 +116,7 @@ ${componentsSection()}
 - [theme-contract.json](${site("theme-contract.json")}): the required theme roles a valid theme/brand must define
 - [tokens.json](${blob("packages/tokens/tokens/tokens.json")}): the token source of truth (all themes)
 - [llms-full.txt](${site("llms-full.txt")}): this index followed by the full text of every reference doc
-- MCP server: \`npx @alebianco/cr-mcp\` — exposes the catalog, tokens, theme contract and design laws as tools an agent can query ([docs](${blob("packages/mcp/README.md")}))
+- MCP server: \`node packages/mcp/server.mjs\`, from a clone — exposes the catalog, tokens, theme contract and design laws as tools an agent can query ([docs](${blob("packages/mcp/README.md")}))
 
 ## Optional
 ${OPTIONAL.map(link).join("\n")}

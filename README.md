@@ -4,7 +4,7 @@ A formal, AI-native definition of the **Control Room** design language and
 component library — the neon-noir, neobrutalist instrument style for dense
 operational dashboards (session monitors, sprint boards, agent control rooms).
 
-It is three things at once: a **published component library** (`@alebianco/cr-*`
+It is three things at once: a **component library** (`@alebianco/cr-*`
 scoped packages, authored once and compiled to six frameworks), **documentation
 for humans** (an Astro + Starlight site), and a **Claude Code skill + MCP server**
 an agent loads to produce work that reads as part of the system.
@@ -86,7 +86,7 @@ has four machine surfaces:
   summary, install, every reference doc, all 83 components grouped and linked, and
   the machine-readable surfaces. `llms-full.txt` inlines the full text of every
   reference doc for one-shot ingestion.
-- **`@alebianco/cr-mcp`** — a Model Context Protocol server: `npx @alebianco/cr-mcp`.
+- **`@alebianco/cr-mcp`** — a Model Context Protocol server, `packages/mcp/server.mjs`.
   Tools: `list_components`, `search_components`, `get_component` (variants + tokens +
   spec), `list_theme_roles` (the theme contract), `list_references` / `get_reference`
   (the nine laws, styling contract, forms…). Resources: `control-room://catalog`,
@@ -96,10 +96,11 @@ has four machine surfaces:
 - **`SKILL.md`** — the Claude Code / Cursor / opencode skill, installed via
   `npm run skills:sync`.
 
-Register the MCP server in an agent, e.g. Claude Code:
+Register the MCP server in an agent, e.g. Claude Code. The packages are not on a
+registry, so it runs from a clone after `pnpm install`:
 
 ```jsonc
-{ "mcpServers": { "control-room": { "command": "npx", "args": ["-y", "@alebianco/cr-mcp"] } } }
+{ "mcpServers": { "control-room": { "command": "node", "args": ["/path/to/control-room-design-system/packages/mcp/server.mjs"] } } }
 ```
 
 ## Design approach
@@ -150,38 +151,26 @@ regenerated at deploy. The docs site (Astro + Starlight, `packages/docs`, output
 Control Room ships as a skill you can install in one command — via
 [`@alebianco/cr-skill`](packages/skill).
 
-**Claude Code — plugin (recommended):** installs the skill *and* the MCP server.
+**Claude Code — plugin (recommended):** installs the skill. Its MCP entry needs the
+published package, so add the server from a clone as shown above.
 
 ```
 /plugin marketplace add alebianco/control-room-design-system
 /plugin install control-room-design-system@control-room
 ```
 
-**Any project — npx installer** (Claude / Cursor / opencode):
+**Any project — installer from a clone** (Claude / Cursor / opencode):
 
 ```bash
-npx @alebianco/cr-skill            # → ./.claude/skills (this project)
-npx @alebianco/cr-skill --global   # → ~/.claude/skills (all projects)
-npx @alebianco/cr-skill --provider=cursor   # or opencode
+node /path/to/control-room-design-system/packages/skill/bin/install.mjs            # → ./.claude/skills (this project)
+node /path/to/control-room-design-system/packages/skill/bin/install.mjs --global   # → ~/.claude/skills (all projects)
+node /path/to/control-room-design-system/packages/skill/bin/install.mjs --provider=cursor   # or opencode
 ```
 
 **Repo contributors:** `npm run skills:sync` installs into the repo's own provider
 dirs for local development; `npm run skills:check` is the drift gate. The skill's
 file set is declared once in `skills/manifest.json` and drives the bundle, the
-plugin, and the npx installer alike.
-
-## Interop with the Doxee Design-System-Hub
-
-This package mirrors the conventions of `Doxee-Product-Management/Design-System-Hub`
-so the two can converge: **Astro + Starlight** docs, **DTCG tokens**
-(`@alebianco/cr-tokens`'s `design-tokens/control-room.tokens.json`, with the same
-`com.doxee.cssVar` extension), a **generated JSON catalog** (`catalog/registry.json`
-→ `catalog/catalog.json`), **generated-and-committed + drift gates**, a
-**single-source skill with multi-provider fan-out**, and **GitHub Pages via Actions**.
-
-**Intentionally distinct — brand.** The hub is built on PrimeVue/Aura with IBM Plex.
-Control Room keeps its own neon-noir identity (Archivo / JetBrains Mono, the neon
-signal ramp): a separate operator surface, not the general Doxee UI kit.
+plugin, and the installer alike.
 
 ## Provenance & scope
 

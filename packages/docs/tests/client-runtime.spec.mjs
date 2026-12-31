@@ -13,7 +13,7 @@
 //
 // Deliberately NOT part of `test:*` on every push: six browser bundles (Angular
 // alone is ~3MB with the JIT compiler) cost far more than the SSR gates. It runs
-// on the `Client runtime` workflow — manual dispatch, plus a weekly schedule.
+// in `deploy.yml`, before the site is published.
 
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";

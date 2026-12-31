@@ -86,13 +86,18 @@ pnpm run test:visual          # visual regression vs committed baselines
 pnpm run test:visual:update   # regenerate baselines after an intentional change
 ```
 
-The **a11y gate is a hard CI gate** — a serious or critical WCAG violation blocks
-the deploy, in all four themes.
+**What runs when.** A pull request runs lint, `verify`, the build and every Node
+test (`.github/workflows/ci.yml`). The browser tests run after the merge, before the
+site is published (`deploy.yml`). If one fails, the old site stays up. So run them
+yourself for a visual or interactive change.
+
+The **a11y gate is a hard gate** — a serious or critical WCAG violation blocks the
+deploy, in all four themes. So does a **visual** difference.
 
 **Visual baselines** (`packages/docs/tests/*-snapshots/`) are committed and
-platform-suffixed, so they're environment-sensitive; visual regression is
-**informational** in CI. Regenerate and commit them when you intend a visual
-change.
+platform-suffixed. Only the ones made on GitHub's runners count. After an intended
+visual change, run the workflow "Visual baselines" on GitHub, download its artifact
+and commit the images by pull request.
 
 ## Skills
 
@@ -116,12 +121,10 @@ Packages follow **semver**:
 - **minor** — a new token, component, or theme; backward compatible.
 - **major** — a renamed or removed token, or a changed law that breaks consumers.
 
-Releases are automated with [Changesets](https://github.com/changesets/changesets).
-Add one with your change (`pnpm run changeset`), pick the bump, write a one-liner,
-and commit the generated `.changeset/*.md`. On merge to `main`, the Release
-workflow opens a **Version Packages** PR that bumps versions and writes each
-package's `CHANGELOG.md`; merging it publishes to GitHub Packages. Don't hand-edit
-a `CHANGELOG.md` — changesets own them.
+Nothing is published for now: the packages are used from a local clone. Still add a
+[changeset](https://github.com/changesets/changesets) with your change
+(`pnpm run changeset`), pick the bump, write a one-liner, and commit the generated
+`.changeset/*.md`. Don't hand-edit a package's `CHANGELOG.md` — changesets own them.
 
 ## Deprecation policy
 

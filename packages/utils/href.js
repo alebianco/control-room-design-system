@@ -4,7 +4,7 @@
 // status-bar preview) and, when it points off-site, get target="_blank" +
 // rel="noopener noreferrer". Detect that robustly with the URL parser rather than
 // a `startsWith("http")` guess — the latter misfires on protocol-relative (`//x`),
-// mailto:, and same-origin absolute URLs. Ported from dp-tooling.
+// mailto:, and same-origin absolute URLs.
 //
 //   import { isExternalHref, externalAttrs } from "@alebianco/cr-design-system/href";
 

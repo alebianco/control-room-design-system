@@ -3,7 +3,8 @@
 One-command install of the [Control Room design system](https://github.com/alebianco/control-room-design-system)
 as an **agent skill** — plus the Claude Code **plugin** bundle. Both carry the same
 skill content (SKILL.md, the reference docs, and the machine-readable token /
-catalog artifacts) and wire up the `@alebianco/cr-mcp` server.
+catalog artifacts). The packages are not on a registry, so the installer and the
+MCP server run from a clone.
 
 ## Claude Code — plugin (recommended)
 
@@ -12,21 +13,22 @@ catalog artifacts) and wire up the `@alebianco/cr-mcp` server.
 /plugin install control-room-design-system@control-room
 ```
 
-Installs the skill and registers the `control-room` MCP server in one step.
+Installs the skill. Its MCP entry needs the published `@alebianco/cr-mcp`, so add
+the server from a clone as shown below.
 
-## Any project — npx installer
+## Any project — installer from a clone
 
 ```bash
-npx @alebianco/cr-skill              # → ./.claude/skills/control-room-design-system (this project)
-npx @alebianco/cr-skill --global     # → ~/.claude/skills/control-room-design-system (all projects)
-npx @alebianco/cr-skill --provider=cursor    # or opencode
-npx @alebianco/cr-skill --dir=path/to/skills
+node /path/to/control-room-design-system/packages/skill/bin/install.mjs              # → ./.claude/skills/control-room-design-system (this project)
+node /path/to/control-room-design-system/packages/skill/bin/install.mjs --global     # → ~/.claude/skills/control-room-design-system (all projects)
+node /path/to/control-room-design-system/packages/skill/bin/install.mjs --provider=cursor    # or opencode
+node /path/to/control-room-design-system/packages/skill/bin/install.mjs --dir=path/to/skills
 ```
 
-Then add the MCP server to your agent config for live component/token lookup:
+Then run `pnpm install` in the clone and add the MCP server to your agent config for live component/token lookup:
 
 ```jsonc
-{ "mcpServers": { "control-room": { "command": "npx", "args": ["-y", "@alebianco/cr-mcp"] } } }
+{ "mcpServers": { "control-room": { "command": "node", "args": ["/path/to/control-room-design-system/packages/mcp/server.mjs"] } } }
 ```
 
 ## Repo contributors

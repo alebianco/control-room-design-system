@@ -2,8 +2,7 @@
 
 > Status: **shipped** (phases 1–5). A container-query-first responsive system —
 > fluid type, per-container density, control sizing + touch floor, and
-> `@container` layout — generalised from the dp-tooling `feature/DOXP-11`
-> container-relative type-scale idea. This page is the reference; the
+> `@container` layout — built on a container-relative type-scale idea. This page is the reference; the
 > `tests/responsive.test.mjs` guard keeps it honest.
 
 ## Why
@@ -54,7 +53,7 @@ Eight roles, each carrying size + weight + leading + tracking:
 
 - The `.cr-panel` surface is the query container: it sets `container-type:
   inline-size` — **never `size`** (that also containers the block axis and
-  collapsed intrinsic heights in dp-tooling; heed up front).
+  collapses intrinsic heights; heed up front).
 - Folds the existing `--text-*` px scale in as the fallback rung.
 
 ### 2. Spacing — dual-axis
@@ -70,8 +69,7 @@ Eight roles, each carrying size + weight + leading + tracking:
 
 - A `--control-h` scale (sm/md/lg) so inputs/buttons/selects share heights.
 - **`.cr-tap` pointer-aware floor**: `@media (pointer: coarse) { min 44px }` —
-  keyed to pointer type, not width (ported from dp-tooling; today control-room has
-  no such floor).
+  keyed to pointer type, not width (today control-room has no such floor).
 - Fluid component max-widths (`min(100%, …)`) instead of fixed rems where sensible.
 
 ### 4. Grid / density model

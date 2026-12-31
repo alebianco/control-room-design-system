@@ -1,5 +1,5 @@
 // humanDuration(ms) / relativeTime(then, now) — compact, dependency-free time
-// formatting for dense operator UIs. Ported from dp-tooling (there it wrapped
+// formatting for dense operator UIs. It started in another project (there it wrapped
 // pretty-ms; inlined here to keep the package dependency-free).
 //
 // Discipline: NEVER read the clock internally. Pass `now` in. Reading Date.now()

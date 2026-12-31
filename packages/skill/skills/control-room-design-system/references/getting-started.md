@@ -1,33 +1,38 @@
 # Getting started
 
-Control Room ships as a set of scoped packages on GitHub Packages. You can adopt
-the whole thing or just the layer you need — tokens alone, tokens plus the CSS
-component layer, or the compiled framework components on top.
+Control Room ships as a set of scoped packages. You can adopt the whole thing or
+just the layer you need — tokens alone, tokens plus the CSS component layer, or
+the compiled framework components on top.
 
-## Authenticate once
+## Install from a local clone
 
-The packages are published **privately** under the `@alebianco` scope, so npm
-needs a token with `read:packages` before it can resolve them. Add this to your
-project's `.npmrc`:
-
-```ini
-@alebianco:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-```
-
-Then export a [personal access token](https://github.com/settings/tokens) with
-`read:packages` as `NODE_AUTH_TOKEN`. Never commit the token itself — keep it in
-your shell profile or your CI secrets.
-
-## Install
+The packages are not on a registry. Clone the repository and build it once:
 
 ```bash
-# the visual foundation: tokens + the cr- component CSS
-pnpm add @alebianco/cr-tokens @alebianco/cr-styles
-
-# optional: compiled components for your framework
-pnpm add @alebianco/cr-components
+git clone https://github.com/alebianco/control-room-design-system.git
+cd control-room-design-system
+pnpm install
+pnpm run build
 ```
+
+Then point your project at the folders you need:
+
+```jsonc
+// package.json — paths are relative to this file
+{
+  "dependencies": {
+    // the visual foundation: tokens + the cr- component CSS
+    "@alebianco/cr-tokens": "file:../control-room-design-system/packages/tokens",
+    "@alebianco/cr-styles": "file:../control-room-design-system/packages/styles",
+    // optional: compiled components for your framework, and the helpers
+    "@alebianco/cr-components": "file:../control-room-design-system/packages/components",
+    "@alebianco/cr-utils": "file:../control-room-design-system/packages/utils"
+  }
+}
+```
+
+`examples/console` is an app that does this. After an update of the clone, build
+it again.
 
 ## The packages
 
@@ -136,7 +141,7 @@ See [Tailwind-first](tailwind.md).
 
 The system is designed to be consumed by tooling, not just read by people:
 
-- **MCP server** — `npx @alebianco/cr-mcp` exposes the component catalog, the
+- **MCP server** — `node packages/mcp/server.mjs`, from the clone, exposes the component catalog, the
   theme contract, and every reference doc as MCP tools and resources.
 - **`llms.txt` / `llms-full.txt`** — the whole system as a single flat document.
 - **`catalog.json`** — all 83 components with categories, tokens, variants, and

@@ -2,8 +2,7 @@
 /**
  * Build the Component Browser — one card per catalogued component, each rendered
  * and exercised in its states, with a sticky category index and a live theme
- * switch (dark / light / extreme / phosphor). Mirrors the Doxee Design-System-Hub
- * component section. Consumes the SAME shipped CSS a real app would.
+ * switch (dark / light / extreme / phosphor). Consumes the SAME shipped CSS a real app would.
  *
  * Output: public/components.html   (served at /components.html)
  * Source of the component list: catalog/catalog.json
