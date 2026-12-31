@@ -1,0 +1,76 @@
+// Renovate opens pull requests with updates, once a month and for a security
+// fix at once. Nothing merges itself: a merge publishes the site, and the browser
+// tests run only then, on GitHub.
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: ['config:recommended', ':dependencyDashboard'],
+  timezone: 'Europe/Rome',
+  // A hijacked release is usually pulled within hours.
+  minimumReleaseAge: '3 days',
+  minimumReleaseAgeBehaviour: 'timestamp-optional',
+  semanticCommits: 'enabled',
+  semanticCommitType: 'chore',
+  semanticCommitScope: 'deps',
+  automerge: false,
+  prConcurrentLimit: 3,
+  // config:recommended ignores every folder named examples.
+  ignorePaths: ['**/node_modules/**'],
+  // Inside the range only the lock file moves.
+  rangeStrategy: 'update-lockfile',
+  schedule: ['* 0-5 1 * *'],
+  // Security fixes ignore the schedule. OSV sees direct dependencies only; the
+  // monthly refresh of the lock files brings the others.
+  osvVulnerabilityAlerts: true,
+  lockFileMaintenance: {
+    enabled: true,
+    schedule: ['* 0-5 1 * *'],
+  },
+  prBodyNotes: [
+    'If `ci / test` stops at the generated files, run `pnpm run build` on this branch and commit what it changes.',
+  ],
+  packageRules: [
+    {
+      description: 'What the packages accept from their users is a choice, not an update',
+      matchDepTypes: ['peerDependencies'],
+      enabled: false,
+    },
+    {
+      description: 'Small updates of the library, together',
+      matchFileNames: ['!examples/console/**'],
+      matchUpdateTypes: ['minor', 'patch', 'digest', 'pin', 'pinDigest'],
+      groupName: 'library',
+    },
+    {
+      description: 'Small updates of the example app, together',
+      matchFileNames: ['examples/console/**'],
+      matchUpdateTypes: ['minor', 'patch', 'digest', 'pin', 'pinDigest'],
+      groupName: 'example app',
+    },
+    {
+      description: 'Major updates wait for a tick on the dashboard',
+      matchUpdateTypes: ['major'],
+      dependencyDashboardApproval: true,
+    },
+    {
+      description: 'A new Playwright brings another browser, a new axe new rules',
+      matchPackageNames: ['@playwright/test', '@axe-core/playwright'],
+      groupName: 'browser tests',
+      dependencyDashboardApproval: true,
+      prBodyNotes: [
+        'Run the browser tests on this branch by hand before the merge. After a Playwright update, GitHub\'s workflow "Visual baselines" makes the new reference images.',
+      ],
+    },
+    {
+      description: 'Qwik 1 asks for a vite below 8',
+      matchFileNames: ['examples/console/**'],
+      matchPackageNames: ['vite'],
+      allowedVersions: '<8',
+    },
+    {
+      description: "Angular's compiler asks for a TypeScript below 6.1",
+      matchFileNames: ['packages/angular-aot/**'],
+      matchPackageNames: ['typescript'],
+      allowedVersions: '<6.1',
+    },
+  ],
+}
