@@ -39,7 +39,7 @@ function stageContext(dir, fw) {
 async function compileSvelte(name) {
   const { compile } = await import("svelte/compiler");
   return compile(src("svelte", name, "svelte"), {
-    generate: "ssr",
+    generate: "server",
     css: "injected",
     filename: `${name}.svelte`,
   }).js.code;
@@ -146,13 +146,14 @@ async function loadTemp(code, filename, fw, compileOne) {
 export async function renderSvelte(name, props = {}) {
   const { compile } = await import("svelte/compiler");
   const { js } = compile(src("svelte", name, "svelte"), {
-    generate: "ssr",
+    generate: "server",
     css: "injected",
     filename: `${name}.svelte`,
   });
   const { mod, cleanup } = await loadTemp(js.code, `${name}.mjs`, "svelte", compileSvelte);
   try {
-    return mod.default.render(props).html;
+    const { render } = await import("svelte/server");
+    return render(mod.default, { props }).body;
   } finally {
     cleanup();
   }

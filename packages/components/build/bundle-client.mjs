@@ -223,9 +223,9 @@ async function pluginsFor(target) {
       ];
     }
     case "svelte": {
-      // The COMPILER must come from the workspace root too. Imported bare it
-      // resolves to the nested svelte@4 that packages/components' `>=4 <6` peer
-      // pulls in, which emits v4 output — then the v5 runtime cannot link it.
+      // The COMPILER must come from the workspace root too. Imported bare it can
+      // resolve to another major, because packages/components accepts `>=4 <6`.
+      // Its output would not link against the v5 runtime of the root.
       const svelteCompiler = await import(pathToFileURL(resolveFromRoot("svelte/compiler")).href);
       const compile = svelteCompiler.compile ?? svelteCompiler.default?.compile;
       return [
