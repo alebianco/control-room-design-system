@@ -1,0 +1,70 @@
+name: ci
+
+# Checks every pull request and `main` where the work happens. GitHub holds a
+# mirror of `main` and only publishes the site (deploy.yml), so the job is
+# skipped there. No `uses:` line: the runners fetch no actions.
+#
+# The browser tests are not here, because the runners have no browser. They run
+# in deploy.yml, before the site goes live.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.server_url != 'https://github.com'
+    runs-on: docs
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: src
+    steps:
+      - name: Clone
+        working-directory: .
+        run: ci-clone src
+
+      # The version of package.json, so that an update moves only one place.
+      # pnpm keeps a lock in XDG_RUNTIME_DIR, or else in /tmp, which is
+      # read-only here.
+      - name: Install
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin" "$RUNNER_TEMP/run"
+          version=$(node -p 'require("./package.json").packageManager')
+          printf '#!/bin/sh\nexec npx --yes %s "$@"\n' "$version" > "$RUNNER_TEMP/bin/pnpm"
+          chmod +x "$RUNNER_TEMP/bin/pnpm"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          echo "XDG_RUNTIME_DIR=$RUNNER_TEMP/run" >> "$GITHUB_ENV"
+          export PATH="$RUNNER_TEMP/bin:$PATH" XDG_RUNTIME_DIR="$RUNNER_TEMP/run"
+          pnpm install --frozen-lockfile
+
+      - name: Lint and format
+        run: pnpm run lint
+      - name: Generated files match their sources
+        run: pnpm run verify
+      - name: Build everything, the site too
+        run: pnpm run build
+        env:
+          SITE_URL: https://alebianco.github.io
+          BASE_PATH: /control-room-design-system/
+      - name: Types of the compiled components
+        run: pnpm run verify:types
+      - name: Node tests
+        run: |
+          for t in pkg frameworks contract forms theme position timescale rtl separation tooling; do
+            pnpm run "test:$t"
+          done
+      - name: Angular's own compiler takes all components
+        run: pnpm run test:aot
+
+      # A real consumer, with its own npm lock file outside the workspace.
+      # `npm ci` refuses a lock file that drifted and a peer range that cannot
+      # be met: Qwik 1.20 asks for a vite below 8.
+      - name: The example app installs and builds
+        working-directory: src/examples/console
+        run: |
+          npm ci
+          npm run build

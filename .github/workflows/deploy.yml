@@ -1,9 +1,10 @@
 name: Build & Deploy
 
+# Publishes the site, on GitHub only: every job is skipped elsewhere. Pull
+# requests are checked by ci.yml. The browser tests run here, before the site
+# goes live, so a fault leaves the old site up.
 on:
   push:
-    branches: [main]
-  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -15,8 +16,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Verify the token layer is not stale and the site builds (runs on PRs too).
+  # Verify the token layer is not stale and the site builds.
   build:
+    if: github.server_url == 'https://github.com'
     runs-on: ubuntu-latest
     # The gates take ~5 min. The cap is for HANGS, not slowness: `playwright
     # install --with-deps` shells out to apt and has stalled indefinitely (once
@@ -78,6 +80,10 @@ jobs:
         run: pnpm run test:a11y
       - name: Live islands gate (real components mount + stay interactive)
         run: pnpm run test:islands
+      # Every target compiled by its own toolchain, mounted in a browser, then
+      # clicked. The SSR gates prove the markup; this proves the handler fires.
+      - name: Client runtime gate (all six targets in a browser)
+        run: pnpm run test:client
       - name: Responsiveness gate (no horizontal overflow @ 375/768/1024)
         run: pnpm run test:responsive
       # Blocking as of the first committed -chromium-linux baselines. The suite
@@ -103,6 +109,7 @@ jobs:
   # Kept a separate job on purpose: it must not gate the library build, but it
   # must go red when the example can no longer be installed or built.
   example-console:
+    if: github.server_url == 'https://github.com'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -135,7 +142,7 @@ jobs:
 
   # Deploy to GitHub Pages only from main.
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.server_url == 'https://github.com' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:
