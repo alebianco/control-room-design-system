@@ -50,6 +50,11 @@ jobs:
         env:
           SITE_URL: https://alebianco.github.io
           BASE_PATH: /control-room-design-system/
+      - name: No dead link inside the built site
+        run: node packages/docs/build/check-links.mjs
+        env:
+          SITE_URL: https://alebianco.github.io
+          BASE_PATH: /control-room-design-system/
       - name: Types of the compiled components
         run: pnpm run verify:types
       - name: Node tests

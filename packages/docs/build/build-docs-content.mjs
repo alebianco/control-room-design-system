@@ -69,7 +69,8 @@ function stripLeadingH1(txt) {
   return txt.replace(/^\s*#\s+.*\n+/, "");
 }
 
-// rewrite markdown links: doc→site route (relative, base-independent); repo asset→GitHub
+// rewrite markdown links: doc→site route (relative, base-independent); repo asset→GitHub.
+// Every page is a folder (/reference/tokens/), so its siblings are two levels up.
 function rewriteLinks(txt) {
   return txt.replace(/\]\(([^)]+)\)/g, (whole, target) => {
     if (/^(https?:|mailto:|#)/.test(target)) return whole; // external / anchor-only
@@ -77,7 +78,7 @@ function rewriteLinks(txt) {
     const clean = rawPath.replace(/^(\.\/|\.\.\/)+/, "");
     if (clean.endsWith(".md")) {
       const hit = BY_BASE[basename(clean, ".md")];
-      if (hit) return `](../${hit.section}/${hit.slug}/${anchor ? "#" + anchor : ""})`;
+      if (hit) return `](../../${hit.section}/${hit.slug}/${anchor ? "#" + anchor : ""})`;
     }
     // repo-relative asset (tokens/, dist/, design-tokens/, build/, scripts/, catalog/)
     if (/^(tokens|dist|design-tokens|build|scripts|catalog|skills|public)\//.test(clean)) {
@@ -101,11 +102,11 @@ function catalogPage() {
   const specLink = (e) => {
     const hit = BY_BASE[basename(e.spec.split("#")[0], ".md")];
     const anchor = e.spec.includes("#") ? "#" + e.spec.split("#")[1] : "";
-    return hit ? `../${hit.section}/${hit.slug}/${anchor}` : `${REPO}/${e.spec}`;
+    return hit ? `../../${hit.section}/${hit.slug}/${anchor}` : `${REPO}/${e.spec}`;
   };
   let md = `---\ntitle: "Component Catalog"\n---\n\n`;
   md += `Generated from \`catalog/catalog.json\` — **${cat.meta.count}** components across ${Object.keys(byCat).length} categories. `;
-  md += `Prose specs live in the [Component Library](../reference/components/); see every component rendered and exercised in all its states in the [Component Browser](${BASE}components.html). This page is the queryable index (also emitted as machine-readable [\`catalog.json\`](${REPO}/catalog/catalog.json)).\n\n`;
+  md += `Prose specs live in the [Component Library](../../reference/components/); see every component rendered and exercised in all its states in the [Component Browser](${BASE}components.html). This page is the queryable index (also emitted as machine-readable [\`catalog.json\`](${REPO}/catalog/catalog.json)).\n\n`;
   for (const category of Object.keys(byCat).sort()) {
     md += `## ${category}\n\n| Component | Kind | Lifecycle | What it is | Live |\n| --- | --- | --- | --- | --- |\n`;
     for (const e of byCat[category]) {
