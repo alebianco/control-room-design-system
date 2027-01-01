@@ -164,7 +164,8 @@
     "@angular/core": "^22.1.2",
     "@angular/platform-browser": "^22.1.2",
     "@angular/platform-server": "^22.1.2",
-    "@astrojs/starlight": "^0.41.7",
+    "@astrojs/markdown-remark": "^7.3.0",
+    "@astrojs/starlight": "^0.43.0",
     "@axe-core/playwright": "~4.13.0",
     "@babel/core": "^8.0.0",
     "@biomejs/biome": "^2.5.8",
@@ -240,7 +241,7 @@
     "clsx": "^2.1.1",
     "tailwind-merge": "^3.6.0"
   },
-  "packageManager": "pnpm@10.34.5",
+  "packageManager": "pnpm@10.34.10",
   "pnpm": {
     "overrides": {
       "gluegun>cross-spawn": "^7.1.1"
